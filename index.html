@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Compras</title>
+        <link rel="stylesheet" href="index.css">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <nav>
+            <ul class="navegacion">
+            
+                <li><a href="index.html">Artículos</a></li>
+                <li><a href="carrito.html">Mi carrito</a></li>
+                <li><a href="pago.html">Método de Pago</a></li>
+
+            </ul>
+        </nav>
+    </head>
+    <body>
+
+        <section id="articulos">
+            <div class="contenedor">
+                <div class="producto" id = "1" >
+                    <img src="https://m.media-amazon.com/images/I/71EkSsfl-wL.jpg">
+                    <h3>Twix</h3>
+                    <p>2.5</p>
+
+                    <div class="cantidad">
+                    Cantidad:
+                    <input type="number" min="1" value="1">
+                    </div>
+
+                    <button type = "submit" onclick="info(this)">Añadir al carrito</button>
+                </div>
+
+    
+                <div class="producto" id = "2">
+                    <img src="https://m.media-amazon.com/images/I/71W-LffUiyL._AC_UF1000,1000_QL80_.jpg" >
+                    <h3>KitKat</h3>
+                    <p>2</p>
+
+                    <div class="cantidad">
+                    Cantidad:
+                    <input type="number" min="1" value="1">
+                    </div>
+
+                    <button type = "submit" onclick = "info(this)">Añadir al carrito</button>
+
+                </div>
+                
+                <div class="producto" id = "3">
+                    <img src="https://www.huesitos.es/images/productos/huesitos-original-grande-new.png" >
+                    <h3>Huesitos</h3>
+                    <p>1.9</p>
+                    
+
+                    <div class="cantidad">
+                    Cantidad:
+                    <input type="number" min="1" value="1">
+                    </div>
+
+                    <button type = "submit" onclick="info(this)" >Añadir al carrito</button>
+                </div>
+            </div>
+
+            
+
+            
+
+        </section>
+
+
+        <script src="index.js"  ></script>
+        
+    </body>
+</html>
+
+

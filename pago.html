@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Compras</title>
+        <link rel="stylesheet" href="index.css">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <nav>
+            <ul class="navegacion">
+            
+                <li><a href="index.html">Artículos</a></li>
+                <li><a href="carrito.html">Mi carrito</a></li>
+                <li><a href="pago.html">Método de Pago</a></li>
+
+            </ul>
+        </nav>
+    </head>
+    <body>
+        <section id="pago">
+            <form>
+                <fieldset>
+                    
+                    <legend>Método de Pago</legend>
+                    <p>
+                        <label>Tipo de tarjeta</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="radio" name="cardtype" value="visa" required>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Visa_Inc._logo_%282014%E2%80%932021%29.svg" >
+                            </label>
+                            <label>
+                                <input type="radio" name="cardtype" value="mastercard"> 
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/1280px-Mastercard_2019_logo.svg.png" >
+                            </label>
+                        </div>
+                    </p>
+                             
+                    <p>
+                    <label for="titular">Titular</label><br>
+                    <input type="text" name="name" id="titular" required>
+                    </p>
+                    <p>
+                    <label for="tarjeta_id">Número de Tarjeta</label><br>
+                    <input type="text" name="tarjeta" id="tarjeta_id" pattern="\d{16}" title="16 dígitos sin espacios" required>
+                    </p>
+                    <label for="cvv">Código de seguridad</label><br>
+                    <input type="text" name="cvv" id="cvv" pattern="\d{3}" title="3 dígitos sin espacios" required >
+                    </p>
+                    
+                    <button type="submit" onclick="return validarPago(event)"> 
+                        <strong>Continuar con el pago</strong> 
+                    </button>
+  
+                </fieldset>
+                
+            </form>
+        </section>
+    
+
+
+        <script src="pago.js" ></script>
+    </body>
+</html>
+
+
