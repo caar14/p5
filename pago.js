@@ -12,7 +12,7 @@ async function validarPago(event) {
     }
 
     await borrarCarrito("mariola"); //espera a que se realice 
-    await crearCarrito();
+    
 
     // reinicia los inputs del formulario
     document.querySelector("form").reset();
@@ -53,47 +53,4 @@ async function borrarCarrito(usuario){
 
     }
 }
-
-async function crearCarrito(){
-
-    const usuarioId = "mariola";
-    const correo = "mar@correo.com";
-
-    const carrito = {      
-        usuarioId, 
-        correo,
-        
-    }
-
-    await crear(carrito);
-
-}
-
-
-
-async function crear(carrito){
-    try{
-
-        
-        const response = await fetch(`http://localhost:8080/api/carritos`, {
-            method: "DELETE",
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(carrito) //el json que quieres enviar
-            
-        });
-
-        if (!response.ok) {
-        
-            throw new Error("Error al crear un nuevo carrito");
-    }
-    }catch{
-
-        console.log("Error");
-
-    }
-}
-
-
 

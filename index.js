@@ -55,25 +55,87 @@ async function anadirLinea(lineaPedido){
 }
 
 
+async function getCarrito(usuario){
+
+try{
+
+        
+        const response = await fetch(`http://localhost:8080/api/carritos/${usuario}`, {
+            method: "GET",
+            headers: {
+                'Content-Type': 'application/json'
+            },
+           
+            
+        });
+
+        if (response.status === 404) {
+            console.log("Carrito no existe, creando uno nuevo...");
+            await crearCarrito();
+            return;
+        }
+
+
+        if (!response.ok) {
+        
+            throw new Error("Error al devolver el carrito");
+         }
+
+        const carrito = await response.json();
+        console.log(carrito);
+        
+    }catch{
+
+        console.log("Error");
+
+    }
+
+
+    
+
+}
+
+
+async function crearCarrito(){
+
+    const usuarioId = "mariola";
+    const correo = "mar@correo.com";
+
+    const carrito = {      
+        usuarioId, 
+        correo,
+        
+    }
+
+    await crear(carrito);
+
+}
 
 
 
+async function crear(carrito){
+    try{
+
+        
+        const response = await fetch(`http://localhost:8080/api/carritos`, {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(carrito) //el json que quieres enviar
+            
+        });
+
+        if (!response.ok) {
+        
+            throw new Error("Error al crear un nuevo carrito");
+    }
+    }catch{
+
+        console.log("Error");
+
+    }
+}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+getCarrito("mariola");
