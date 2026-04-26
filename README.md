@@ -5,25 +5,36 @@ Practica 5 de PAT: Consumo API REST
 
 * Añadir línea: agrega un producto al carrito.
 * Eliminar línea: elimina un producto del carrito.
-* Eliminar carrito: borra todo el carrito después del pago.
-* Crear carrito: crea un nuevo carrito vacío.
+* Eliminar carrito: elimina el carrito tras el pago.
+* Crear carrito: crea un carrito nuevo.
+* Obtener carrito: comprueba si existe el carrito del usuario.
 * Ver líneas: muestra los productos del carrito.
 
 ## Funcionamiento
 
-* El carrito se crea automáticamente después de realizar un pago.
-* En la página de artículos (`index.html`) se añaden productos al carrito.
-* En la página del carrito (`carrito.html`) se muestran los productos usando el endpoint de ver líneas.
-* Al eliminar un producto, la lista y el precio total se actualizan automáticamente.
-* En la página de pago (`pago.html`), al confirmar el pago:
+### Página de artículos (`index.html`)
+
+* Es la página principal.
+* Al cargar la página se ejecuta el endpoint de obtener carrito.
+* Si el carrito no existe (404), se crea automáticamente.
+* Desde esta página también se añaden productos al carrito mediante el endpoint de añadir línea.
+
+### Página del carrito (`carrito.html`)
+
+* Muestra los productos del carrito usando el endpoint de ver líneas.
+* Permite eliminar productos del carrito.
+* Al eliminar productos, se actualiza la lista y el precio total.
+
+### Página de pago (`pago.html`)
+
+* Se validan los datos del formulario.
+* Al confirmar el pago:
 
   * Se elimina el carrito.
-  * Se crea uno nuevo.
   * Se redirige a la página principal (`index.html`).
 
 ## Estructura
 
-* `index.html`: página de productos donde se añaden artículos.
-* `carrito.html`: muestra el carrito y permite eliminar productos.
-* `pago.html`: gestiona el pago y reinicia el carrito.
-
+* `index.html`: lista de productos y creación/comprobación del carrito.
+* `carrito.html`: visualización y gestión del carrito.
+* `pago.html`: proceso de pago y reinicio del carrito.
