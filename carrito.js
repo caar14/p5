@@ -72,6 +72,7 @@ async function cargarCarrito(usuario){
         }else{
 
             mostrarLineas.innerHTML = 'No hay nada en el carrito';
+            document.getElementById("total-precio").textContent = "0 €";
 
         }
 

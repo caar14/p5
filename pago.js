@@ -1,7 +1,8 @@
-
+const usuario = localStorage.getItem("usuario");
 
 async function validarPago(event) {
 
+    // para que no se actualice por defecto antes de tiempo
     event.preventDefault();
 
     const form = document.querySelector("form");
@@ -11,17 +12,21 @@ async function validarPago(event) {
         return false; //  cancela el envío
     }
 
-    await borrarCarrito("mariola"); //espera a que se realice 
+    const carrito = await getCarrito(usuario);
+    if (carrito.precio == 0){
+
+        alert("El carrito esta vacío");
+       
+
+    }else{
+
+        await borrarCarrito("mariola"); //espera a que se realice 
+        alert("Pago realizado correctamente");
+        // reinicia los inputs del formulario
+        document.querySelector("form").reset();
+        window.location.href = "index.html";
     
-
-    // reinicia los inputs del formulario
-    document.querySelector("form").reset();
-
-    alert("Pago realizado correctamente");
-
-    
-
-    window.location.href = "index.html";
+    }
 
     return true;
 }

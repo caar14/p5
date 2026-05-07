@@ -2,6 +2,9 @@ const twix = document.getElementById("1");
 const kitkat = document.getElementById("2");
 const huesitos = document.getElementById("3");
 
+localStorage.setItem("usuario", "mariola");
+const carrito = localStorage.getItem("usuario");
+
 
 
 async function info(boton){
@@ -34,7 +37,7 @@ async function info(boton){
 async function anadirLinea(lineaPedido){
     try{
 
-        const carrito = "mariola";
+        //const carrito = "mariola";
         const response = await fetch(`http://localhost:8080/api/carritos/${carrito}/linea`, {
             method: "PUT",
             headers: {
@@ -70,7 +73,7 @@ try{
         });
 
         if (response.status === 404) {
-            console.log("Carrito no existe, creando uno nuevo...");
+            console.log("Carrito no existente, creando uno nuevo...");
             await crearCarrito();
             return;
         }
@@ -83,6 +86,8 @@ try{
 
         const carrito = await response.json();
         console.log(carrito);
+        // para poderlo utilizar en otros js y obtener valores del carrito
+        return carrito;
         
     }catch{
 
